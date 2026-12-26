@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import PersonSchema from "@/app/components/PersonSchema";
+import { caseStudyForRepo } from "@/lib/case-studies";
 
 type Profile = {
   name: string;
@@ -547,7 +548,7 @@ export default async function Home() {
             index="02"
             eyebrow="Selected work"
             title="Things I've built."
-            subtitle="A selection of projects spanning data engineering, machine learning, and cloud-native applications."
+            subtitle="Problems, design decisions, and evidence from the systems I have built."
           />
 
           {projects.length === 0 ? (
@@ -610,8 +611,16 @@ export default async function Home() {
                       </div>
                     )}
 
-                    {(project.github_url || project.demo_url) && (
+                    {(project.github_url || project.demo_url || caseStudyForRepo(project.github_url)) && (
                       <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-slate-100 pt-5 text-sm font-medium">
+                        {caseStudyForRepo(project.github_url) && (
+                          <Link
+                            href={`/work/${caseStudyForRepo(project.github_url)!.slug}`}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-slate-900 transition hover:bg-amber-300"
+                          >
+                            Read case study <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
                         {project.github_url && (
                           <a
                             href={project.github_url}
