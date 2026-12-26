@@ -116,6 +116,7 @@ function formatPublicationDate(date: string | null) {
 const NAV_LINKS: [string, string][] = [
   ["About", "#about"],
   ["Projects", "#projects"],
+  ["Open source", "#open-source"],
   ["Experience", "#experience"],
   ["Education", "#education"],
   ["Activities", "#extracurricular"],
@@ -309,7 +310,7 @@ export default async function Home() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-8 text-[13px] font-medium tracking-wide text-slate-300 lg:flex">
+          <div className="hidden items-center gap-5 whitespace-nowrap text-[13px] font-medium tracking-wide text-slate-300 xl:flex">
             {NAV_LINKS.map(([label, href]) => (
               <a
                 key={label}
@@ -328,7 +329,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="border-t border-white/5 lg:hidden">
+        <div className="border-t border-white/5 xl:hidden">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-[13px] text-slate-300">
             {NAV_LINKS.map(([label, href]) => (
               <a
@@ -648,6 +649,70 @@ export default async function Home() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section id="open-source" className="scroll-mt-32 border-b border-slate-900/5 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <h2 className="mb-12 font-serif text-4xl font-normal tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+            Open-source contributions.
+          </h2>
+          <div className="grid gap-8 md:grid-cols-2">
+            <article className="flex flex-col rounded-2xl border border-slate-200 bg-[#F5F2EC]/50 p-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-serif text-2xl text-slate-900">STARK OS</h3>
+                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">Merged upstream</span>
+              </div>
+              <p className="mt-5 text-xl font-medium tracking-tight text-slate-900">
+                Simplify self-hosting without manual token setup
+              </p>
+              <dl className="mt-5 space-y-4 text-sm leading-7 text-slate-600">
+                <div>
+                  <dt className="font-semibold text-slate-900">Problem</dt>
+                  <dd>Getting a self-hosted instance running required manual authentication configuration.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-900">My contribution</dt>
+                  <dd>Implemented automatic API token initialization with persistent storage, simplified Docker Compose startup, and proposed a hardened deployment configuration.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-900">Evidence</dt>
+                  <dd>Verified healthy containers and token persistence across restarts. The maintainer merged my work through PR #31 with follow-up fixes and tests, retaining my authorship.</dd>
+                </div>
+              </dl>
+              <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium">
+                <a href="https://github.com/Shahrukhalid/stark-ai/pull/31" target="_blank" rel="noopener noreferrer" className="text-amber-800 underline decoration-amber-400 underline-offset-4 hover:text-slate-900">Merged PR #31 <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/Shahrukhalid/stark-ai/pull/28" target="_blank" rel="noopener noreferrer" className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900">Original PR #28 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-slate-200 bg-[#F5F2EC]/50 p-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-serif text-2xl text-slate-900">Filament</h3>
+                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Open PR · live validation pending</span>
+              </div>
+              <p className="mt-5 text-xl font-medium tracking-tight text-slate-900">
+                Enable Google Workspace directory ingestion
+              </p>
+              <dl className="mt-5 space-y-4 text-sm leading-7 text-slate-600">
+                <div>
+                  <dt className="font-semibold text-slate-900">Problem</dt>
+                  <dd>Filament lacked a connector for ingesting Google Workspace users, groups, and direct group memberships.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-900">My contribution</dt>
+                  <dd>Built a read-only connector using the existing HTTP manifest engine, with OAuth token refresh, pagination, group membership enumeration, and quota retry handling.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-900">Evidence</dt>
+                  <dd>Go tests, build, vet, and manifest lint passed locally. Live API verification still requires authorized Workspace administrator access.</dd>
+                </div>
+              </dl>
+              <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium">
+                <a href="https://github.com/galaxy-io/filament/pull/860" target="_blank" rel="noopener noreferrer" className="text-amber-800 underline decoration-amber-400 underline-offset-4 hover:text-slate-900">Contribution PR #860 <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/galaxy-io/filament/issues/660" target="_blank" rel="noopener noreferrer" className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900">Original issue #660 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
